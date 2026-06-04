@@ -9,7 +9,12 @@
 #   • model-advisor's [[tier]] roster is generated from (one place to edit), and
 #   • `bin/forge` reads to verify auth, build run targets, and dispatch.
 #
-# costs are $/MTok. Codex costs are ESTIMATES — replace with your real rate sheet.
+# COSTS under flat-rate subscriptions: both providers run on subscriptions here
+# (Claude Max 20x + Codex), NOT per-token API billing — so in_cost/out_cost are not
+# dollars. Treat them as RELATIVE QUOTA / COMPUTE WEIGHT: bigger models burn more of
+# the 5h/weekly quota and run slower, so the advisor still rightly prefers the smallest
+# model that holds quality. (A true quota-/rate-limit-aware cost model — balancing load
+# across the two subscriptions — is a worthwhile model-advisor refinement, tracked apart.)
 # reasoning effort is captured per model; ENFORCING a non-default effort needs a
 # gc-core seam to forward it to the provider CLI (gc has no effort path today),
 # so the `reasoning` field is advisory until that lands (tracked as a gc-core PR).
