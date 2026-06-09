@@ -37,14 +37,14 @@ reasoning_levels = []                 # Claude tiers are flat (no effort dial)
 id = "haiku"
 model = "claude-haiku-4-5"
 context = 200000
-in_cost = 0.80
-out_cost = 4.00
+in_cost = 1.00
+out_cost = 5.00
 run_target = "claude-haiku"
 
 [[providers.claude.models]]
 id = "sonnet"
-model = "claude-sonnet-4-5"
-context = 200000
+model = "claude-sonnet-4-6"
+context = 1000000
 in_cost = 3.00
 out_cost = 15.00
 run_target = "claude-sonnet"
@@ -52,10 +52,19 @@ run_target = "claude-sonnet"
 [[providers.claude.models]]
 id = "opus"
 model = "claude-opus-4-8"
-context = 200000
-in_cost = 15.00
-out_cost = 75.00
+context = 1000000
+in_cost = 5.00
+out_cost = 25.00
 run_target = "claude-opus"
+
+[[providers.claude.models]]
+id = "fable"
+model = "claude-fable-5"
+context = 1000000
+in_cost = 10.00
+out_cost = 50.00
+run_target = "claude-fable"
+note = "top intelligence tier above opus"
 
 [providers.codex]
 cli = "codex"

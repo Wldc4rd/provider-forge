@@ -6,7 +6,7 @@ Covers the engine contract (the source-of-truth layer):
   * a synthetic catalog exercises cost-ordering, rank-from-1, exclude_from_roster,
     and the (provider, model) row views deterministically;
   * the generated roster round-trips back through tomllib into the same tiers;
-  * the roster matches the LIVE codex+claude set: exactly 7 tiers, cost-ordered,
+  * the roster matches the LIVE codex+claude set: exactly 8 tiers, cost-ordered,
     with codex-auto-review (exclude_from_roster) omitted;
   * generation is deterministic (byte-identical across repeated calls).
 
@@ -265,20 +265,22 @@ def test_roster_header_documents_cost_caveat(synth: C.Catalog):
 # 5. roster matches the LIVE codex+claude set (the integration contract)       #
 # --------------------------------------------------------------------------- #
 
-def test_shipped_roster_is_seven_tiers_no_auto_review(shipped: C.Catalog):
+def test_shipped_roster_is_eight_tiers_no_auto_review(shipped: C.Catalog):
     tiers = shipped.roster_tiers()
-    assert len(tiers) == 7
+    assert len(tiers) == 8
     ids = [t["id"] for t in tiers]
-    # cost-ordered live set from catalog.toml (auto-review excluded)
-    assert ids == ["spark", "mini", "haiku", "gpt54", "sonnet", "gpt55", "opus"]
+    # cost-ordered live set from catalog.toml (auto-review excluded). Note
+    # opus ranks BELOW gpt55 now: Opus 4.8's current relative weight (5/25)
+    # is lower than gpt-5.5's (8/30) — the old 15/75 was Opus<=4.1 pricing.
+    assert ids == ["spark", "mini", "haiku", "gpt54", "sonnet", "opus", "gpt55", "fable"]
     assert "auto-review" not in ids
-    assert [t["rank"] for t in tiers] == [1, 2, 3, 4, 5, 6, 7]
+    assert [t["rank"] for t in tiers] == [1, 2, 3, 4, 5, 6, 7, 8]
 
 
 def test_shipped_roster_round_trips_to_same_tiers(shipped: C.Catalog):
     text = render_roster_toml(shipped)
     reparsed = tomllib.loads(text)["tier"]
-    assert len(reparsed) == 7
+    assert len(reparsed) == 8
     # ranks strictly ascending and costs non-decreasing (cost-ordered)
     ranks = [t["rank"] for t in reparsed]
     costs = [t["in_cost"] + t["out_cost"] for t in reparsed]
