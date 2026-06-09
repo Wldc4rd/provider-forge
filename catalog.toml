@@ -9,12 +9,19 @@
 #   • model-advisor's [[tier]] roster is generated from (one place to edit), and
 #   • `bin/forge` reads to verify auth, build run targets, and dispatch.
 #
-# COSTS under flat-rate subscriptions: both providers run on subscriptions here
-# (Claude Max 20x + Codex), NOT per-token API billing — so in_cost/out_cost are not
-# dollars. Treat them as RELATIVE QUOTA / COMPUTE WEIGHT: bigger models burn more of
-# the 5h/weekly quota and run slower, so the advisor still rightly prefers the smallest
-# model that holds quality. (A true quota-/rate-limit-aware cost model — balancing load
-# across the two subscriptions — is a worthwhile model-advisor refinement, tracked apart.)
+# COSTS — one number, two readings. in_cost/out_cost are pinned to each model's
+# CURRENT public API list price ($/MTok input/output), which serves both consumer
+# kinds:
+#   • API per-token billing: the values are literal dollars.
+#   • Flat-rate subscriptions (e.g. Claude Max 20x + Codex): there are no
+#     marginal dollars — read the same values as RELATIVE QUOTA / COMPUTE
+#     WEIGHT. Bigger models burn more of the 5h/weekly quota and run slower,
+#     so the advisor still rightly prefers the smallest model that holds
+#     quality, and list-price ratios are the best public proxy for that burn.
+# UPDATE RULE: when a provider reprices or ships a model, refresh these to the
+# new list prices — do NOT hand-tune ratios, or the two readings drift apart.
+# (A true quota-/rate-limit-aware cost model — balancing load across
+# subscriptions — is a worthwhile model-advisor refinement, tracked apart.)
 # reasoning effort is captured per model; ENFORCING a non-default effort needs a
 # gc-core seam to forward it to the provider CLI (gc has no effort path today),
 # so the `reasoning` field is advisory until that lands (tracked as a gc-core PR).
